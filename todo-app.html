@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo-App</title>
+    <script src="https://kit.fontawesome.com/948a053b49.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="todo-app.css">
+</head>
+<body>
+    <div class="profile-side">
+        <div class="avatar" id="avatar">?</div>
+         <div class="strip-icons">
+             <i class="fa-solid fa-circle-check"></i>
+             <i class="fa-regular fa-calendar"></i>
+             <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+        <div class="strip-bottom">
+             <i class="fa-regular fa-bell"></i>
+             <i class="fa-regular fa-circle-question"></i>
+        </div>
+    </div>
+    <div class="side-bar">
+        <p class="side-bar-today" data-view="today">Today<span  id="today-count"></span></p>
+        <p class="side-bar-inbox" data-view="inbox">Inbox<span   id="inbox-count"></span></p>
+    </div>
+    <div class="todo-list-section">
+        <div class="todo-list-today">
+          <div class="list-header">
+            <span>
+               <button class="menu" ><i class="fa-solid fa-bars" id="menu"></i></button>
+            </span>
+            <h1>
+                Today
+            </h1>
+          </div>
+          <div class="list-actions">
+              <span><i class="fa-regular fa-lightbulb" class="list-action-icons"></i></span>
+              <span><i class="fa-solid fa-up-down" class="list-action-icons"></i></span>
+              <span><button id="darkmodeBtn"><i class="fa-solid fa-moon mode-icon" class="list-action-icons"></i></button></span>
+          </div>
+        </div>
+        <div class="todo-input">
+             <input placeholder='+ Add task to "inbox"' id="task-input" />
+             <div class="input-day">
+                <span id="input-today">Today</span><input type="date" class="task-date" />
+                <span><i class="fa-solid fa-chevron-down" id="chevron-down"></i></span>
+             </div>
+            
+        </div>
+        <div class="todo-list">
+             <ul class="todo-list-items">
+
+             </ul>
+        </div>
+    </div>
+    <div class="detail-panel">
+          <p id="detail-empty">Select a task</p>
+          <div id="detail-content" style="display: none;">
+             <input id="detail-title" />
+             <textarea id="detail-notes" placeholder="Write something..."></textarea>
+            
+          </div>
+
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <script src="todo-app.js">
+
+    </script>
+</body>
+</html>
