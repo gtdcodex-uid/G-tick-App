@@ -35,10 +35,12 @@ if (user && user.name) {
 
 todayTask.addEventListener("click",(e)=>{
   currentView = e.currentTarget.dataset.view
+   document.body.classList.remove('drawer-open')
   render()
 })
 myInbox.addEventListener("click",(e)=>{
     currentView = e.currentTarget.dataset.view;
+     document.body.classList.remove('drawer-open')
     render(); 
 })
  function save(){
@@ -105,6 +107,7 @@ if (completedTasks.length > 0) {
   });
 }
   const selectedTask = tasks.find((task)=> task.id === selectedId);
+  document.body.classList.toggle('detail-open', Boolean(selectedTask));
   if(selectedTask){
     detailEmpty.style.display ="none";
     detailContent.style.display ="block";
@@ -207,20 +210,33 @@ function getToday(){
      }
      
   })
-  menu.addEventListener('click', (e)=>{
-   
-         todoListSection.classList.toggle('increase-width');
-         todoListToday.classList.toggle('increase-width-2');
-         sideBar.classList.toggle('disappear');
-         todoInput.classList.toggle('increase-width-2');
-         list.classList.toggle('increase-width-2')
-         render()
-     })
+const isMobile = () => window.matchMedia('(max-width: 1034px)').matches;
+
+menu.addEventListener('click', () => {
+  if (isMobile()) {
+    document.body.classList.toggle('drawer-open');
+    return;
+  }
+  todoListSection.classList.toggle('increase-width');
+  todoListToday.classList.toggle('increase-width-2');
+  sideBar.classList.toggle('disappear');
+  todoInput.classList.toggle('increase-width-2');
+  list.classList.toggle('increase-width-2');
+});
+
+
+document.body.addEventListener('click', (e) => {
+  if (e.target === document.body) document.body.classList.remove('drawer-open');
+});
      darkModeBtn.addEventListener('click',()=>{
        const next = document.documentElement.dataset.theme === 'dark'? 'light' : 'dark';
        document.documentElement.dataset.theme = next
        localStorage.setItem('theme', next)
      })
+   document.querySelector('#detail-back').addEventListener('click', () => {
+  selectedId = null;
+  render();
+});
      
 render()
 
